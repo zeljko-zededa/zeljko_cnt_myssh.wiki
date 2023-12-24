@@ -1,14 +1,16 @@
 # Expectations
 ## We expect:
-- That the Variables ENV1, ENV2 and ENV3 reached the entrypoint of the container
-- That the file is written that was specified in the cloud configuration in ZEDEDA Cloud
+- That the Variables ENV1, ENV2 and ENV3 reach the entrypoint of the container
+- That the file `zededa_injected_file.txt` is written that was specified in the cloud configuration in ZEDEDA Cloud
 
 ## We further expect:
 - That the Variables that reached the entrypoint were printed to stdout as this is defined in the `entrypoint.sh`
+- That the Variables that reached the entrypoint were also printed to a file `zededa_environment_variables.txt` as this is also defined in the `entrypoint.sh`
 
 # Conclusion
 - Somewhere a file "zededa_injected_file.txt" must have been written.
-- Something must have recorded the printf commands when the entrypoint.sh was called and printed our Variables
+- Something must have recorded the printf commands when the entrypoint.sh was called and printed the Variables to stdout
+- Somewhere must be a file name find / -name zededa_environment_variables.txt which holds the variables
 
 Both Files must have the correct content
 ## zededa_injected_file.txt
@@ -75,7 +77,21 @@ line 4 this is a file base64-encoded with some linefeeds
 line 7 above 2empty lines
 line 8 END of File
 ```
-Printing the files(`via` cat or `less` etc.) should show the expected content.
+
+```console
+$ find / -name zededa_environment_variables.txt
+/zededa_environment_variables.txt
+
+$ ls -1 /zededa_environment_variables.txt
+/zededa_environment_variables.txt
+
+$ cat /zededa_environment_variables.txt
+ENV1 is: my_zededa_value_1
+ENV2 is: my_zededa_value_2
+ENV3 is: my_zededa_value_2
+```
+
+Printing the files(`via` cat or `less` etc.) and ensure the show the expected content.
 If either one of the files is missing or shows an unexpected content than something did not work as expected and situation can or should be investigated in more depth(see below instructions)
 ***
 
@@ -124,7 +140,7 @@ The content of the file shows that ENV1, ENV2 and ENV3 are present with the valu
 the rootfs of the container can directly be accessed at `/mnt/rootfs`
 ```console
 # ls /mnt/rootfs/zededa*
-/mnt/rootfs/zededa-environment-variables.txt
+/mnt/rootfs/zededa_environment_variables.txt
 /mnt/rootfs/zededa_injected_file.txt
 ```
 ## Entering container application
