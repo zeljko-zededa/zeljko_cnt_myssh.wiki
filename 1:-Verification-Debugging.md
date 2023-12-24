@@ -10,7 +10,7 @@
 # Conclusion
 - Somewhere a file "zededa_injected_file.txt" must have been written.
 - Something must have recorded the printf commands when the entrypoint.sh was called and printed the Variables to stdout
-- Somewhere must be a file name find / -name zededa_environment_variables.txt which holds the variables
+- Somewhere must be a file named `zededa_environment_variables.txt` which holds the variables
 
 Both Files must have the correct content
 ## zededa_injected_file.txt
@@ -24,6 +24,13 @@ line 4 this is a file base64-encoded with some linefeeds
 
 line 7 above 2empty lines
 line 8 END of File
+```
+## zededa_environment_variables.txt
+```console
+# cat /zededa_environment_variables.txt
+ENV1 is: my_zededa_value_1
+ENV2 is: my_zededa_value_2
+ENV3 is: my_zededa_value_2
 ```
 ***
 
@@ -157,6 +164,6 @@ root@fe9c6e97-528e-41ef-8cdb-841a1b3eca35:/#
 again show the files
 ```console
 root@fe9c6e97-528e-41ef-8cdb-841a1b3eca35:/# ls -1 zededa*
-zededa-environment-variables.txt
+zededa_environment_variables.txt
 zededa_injected_file.txt
 ```
