@@ -67,12 +67,11 @@ The Variables defined in the Cloud Configuration correspond to the Variable-name
 - `${ENV2}` will reach `entrypoint.sh` as `"${2}"` 
 - `${ENV3}` will reach `entrypoint.sh` as `"${3}"` 
 
-The `entrypoint.sh` will take the variables and write it into a file.
+The `entrypoint.sh` will take the variables and print them to stdout
 ```console
-3 my_outfile=zededa-environment-variables.txt
-4 echo "${1}" >> $my_outfile
-5 echo "${2}" >> $my_outfile
-6 echo "${3}" >> $my_outfile
+printf 'ENV1 is: %s\n' "${1}"
+printf 'ENV2 is: %s\n' "${2}"
+printf 'ENV3 is: %s\n' "${2}"
 ```
 # sshd
 The `entrypoint.sh` will start `sshd` as Dameon and wait for connections.
