@@ -1,27 +1,45 @@
-## Verifying functionality /Debugging
-### Expectation
-We expect:
+# Expectations
+## We expect:
 - That the Variables ENV1, ENV2 and ENV3 reached the entrypoint of the container
 - That the file is written that was specified in the cloud configuration in ZEDEDA Cloud
 
-We further expect:
+## We further expect:
 - That the Variables that reached the entrypoint were written into a separate File as this is defined in the `entrypoint.sh`
 
-### Conclusion
+# Conclusion
 Two Files must be present:
 - File: `zededa_injected_file.txt` (written to path `/` specified in cloud configuration)
 - File: `zededa-environment-variables.txt` (written to path `/` specified in `entrypoint.sh`)
 
+Both Files must have the correct content
+## zededa_injected_file.txt
+```console
+# cat /zededa_injected_file.txt
+this is a longer file base64 encoded with some linefeeds and so on
+
+
+
+above three linefeeds
+
+```
+## zededa-environment-variables.txt
+```console
+# cat /zededa-environment-variables.tx
+my_zededa_value_1
+my_zededa_value_2
+my_zededa_value_3
+```
+
 ***
 
 
-### Verify via simple ssh-check
+# Verify via simple ssh-check
 In this example EVE-OS will forward port 50024 to port 22 of the container.
 
 This was specified in the inbound rules of the environment section of the edge-app configuration in ZEDEDA Cloud
-![image](https://github.com/zeljko-zededa/zeljko_cnt_myssh/assets/141156025/9c409082-8122-4fcd-82f4-73132422318d)
+![image](https://github.com/zeljko-zededa/zeljko_cnt_myssh/assets/141156025/ee3607c0-227a-4952-8274-561ec69e1357)
 
-#### connect via ssh to container
+## connect via ssh to container
 The Ubuntu-container-application shows below `motd` when entering the container and provides a prompt `$`
 ```console
 $ ssh zededa@192.168.178.19 -p 50024
@@ -46,7 +64,7 @@ applicable law.
 
 $
 ```
-#### Verify existence of the expected files
+## Verify existence of the expected files
 ```console
 $ ls -1 /zededa*
 /zededa-environment-variables.txt
@@ -57,13 +75,13 @@ If either one of the files is missing or shows an unexpected content than someth
 ***
 
 
-### Verify via eve-os console
-#### connect to EVE-OS(edge-node)
+# Verify via eve-os console
+## connect to EVE-OS(edge-node)
 There are mainly two ways to connect to EVE-OS. Both use a ssh-client.
 - enable edgeview and use ssh-client though edgeview tunnel
 - enable ssh in debug options of the edge-node and connect via ssh-client to direct IP-Address of EVE-OS
 
-#### list app consoles 
+## list app consoles 
 Once a Application is running on EVE-OS we can see if the running application is connected to internal console.
 
 We can list the app-consoles via command `eve list-app-consoles` and filter via grep for prime consoles
@@ -71,7 +89,7 @@ We can list the app-consoles via command `eve list-app-consoles` and filter via 
 # eve list-app-consoles | grep prime.cons
 22380   fe9c6e97-528e-41ef-8cdb-841a1b3eca35    VM              fe9c6e97-528e-41ef-8cdb-841a1b3eca35.1.1/prime-cons
 ```
-#### attach to the console
+## attach to the console
 The command `eve attach-app-console` allows to enter the Virtual Machine which Hosts the container
 ```console
 # eve attach-app-console fe9c6e97-528e-41ef-8cdb-841a1b3eca35.1.1/prime-cons
@@ -81,7 +99,7 @@ The command `eve attach-app-console` allows to enter the Virtual Machine which H
 
 ~ #
 ```
-#### Once the VM is entered
+## once the VM is entered
 
 Once the VM is entered it is possible to see the infrastructure provided to the container.
 
@@ -96,7 +114,7 @@ export ENV1="my_zededa_value_1"
 ```
 The content of the file shows that ENV1, ENV2 and ENV3 are present with the values we have passed via the cloud configuration in ZEDEDA Cloud
 
-#### Inspecting the Container Filesystem
+## Inspecting the Container Filesystem
 
 the rootfs of the container can directly be accessed at `/mnt/rootfs`
 ```console
@@ -104,7 +122,7 @@ the rootfs of the container can directly be accessed at `/mnt/rootfs`
 /mnt/rootfs/zededa-environment-variables.txt
 /mnt/rootfs/zededa_injected_file.txt
 ```
-#### Entering container application
+## Entering container application
 The container can be entered(similar to "docker exec it")
 
 ```console
