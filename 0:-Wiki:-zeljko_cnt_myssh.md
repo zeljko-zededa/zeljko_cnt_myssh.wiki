@@ -18,15 +18,15 @@ This Page and the application-container should be understood as ...:
 - ...an example application on how to verify that correct functionality is given
 
 # Required Infrastructure for test with EVE-OS
-## ZEDEDA Cloud
+### ZEDEDA Cloud
 access to an ZEDEDA Cloud enterprise to manage edge-infrastructure
-## edge-node
+### edge-node
 EVE-OS Edge-Node onboarded to a ZEDEDA Cloud controller 
-## datastore
+### datastore
 correctly set up Container-Datastore
-## edge-app-image
+### edge-app-image
 an configured edge-app-image linked to the Datastore
-## egde-app
+### egde-app
 Marketplace app in which...:
 - ... edge-app-image from datastore is used as HDD
 - ... cloud configuration is set
