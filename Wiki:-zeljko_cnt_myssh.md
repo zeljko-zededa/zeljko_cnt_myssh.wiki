@@ -1,4 +1,4 @@
-# zeljko_cnt_myssh wiki General
+# Wiki Page General
 ## Why this Name?
 - `zeljko`: reference to my firstname
 - `cnt`: short for container
