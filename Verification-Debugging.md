@@ -1,13 +1,30 @@
 ## Verifying functionality /Debugging
-as two files will be created we can check for the existance and the content of the 2 files when connected to the container.
-The 2 files we expect are:
-- /zededa-environment-variables.txt
-- /zededa_injected_file.txt
+### Expectation
+We expect:
+- That the Variables ENV1, ENV2 and ENV3 reached the entrypoint of the container
+- That the file is written that was specified in the cloud configuration in ZEDEDA Cloud
 
-### verify via simple ssh-check
-1. connect via ssh to container. In this example EVE-OS will forward port 50024 to port 22 of container
-```
-$> ssh zededa@192.168.178.19 -p 50024
+We further expect:
+- That the Variables that reached the entrypoint were written into a separate File as this is defined in the `entrypoint.sh`
+
+### Conclusion
+Two Files must be present:
+- File: `zededa_injected_file.txt` (written to path `/` specified in cloud configuration)
+- File: `zededa-environment-variables.txt` (written to path `/` specified in `entrypoint.sh`)
+
+***
+
+
+### Verify via simple ssh-check
+In this example EVE-OS will forward port 50024 to port 22 of the container.
+
+This was specified in the inbound rules of the environment section of the edge-app configuration in ZEDEDA Cloud
+![image](https://github.com/zeljko-zededa/zeljko_cnt_myssh/assets/141156025/9c409082-8122-4fcd-82f4-73132422318d)
+
+#### connect via ssh to container
+The Ubuntu-container-application shows below `motd` when entering the container and provides a prompt `$`
+```console
+$ ssh zededa@192.168.178.19 -p 50024
 zededa@192.168.178.19's password:
 Welcome to Ubuntu 23.10 (GNU/Linux 6.1.38-linuxkit-3e39cb4a2fc4 x86_64)
 
@@ -29,54 +46,77 @@ applicable law.
 
 $
 ```
-2. Now Check for the 2 Files:
-```
+#### Verify existence of the expected files
+```console
 $ ls -1 /zededa*
 /zededa-environment-variables.txt
 /zededa_injected_file.txt
 ```
+Printing the files(`via` cat or `less` etc.) should show the expected content.
+If either one of the files is missing or shows an unexpected content than something did not work as expected and situation can or should be investigated in more depth(see below instructions)
+***
 
-### verify via eve-os console
-1. connect via edgeview or direct-ssh to edge-node
-2. list app consoles, grep for prime consoles
-```
-:~# eve list-app-consoles | grep prime.cons
+
+### Verify via eve-os console
+#### connect to EVE-OS(edge-node)
+There are mainly two ways to connect to EVE-OS. Both use a ssh-client.
+- enable edgeview and use ssh-client though edgeview tunnel
+- enable ssh in debug options of the edge-node and connect via ssh-client to direct IP-Address of EVE-OS
+
+#### list app consoles 
+Once a Application is running on EVE-OS we can see if the running application is connected to internal console.
+
+We can list the app-consoles via command `eve list-app-consoles` and filter via grep for prime consoles
+```console
+# eve list-app-consoles | grep prime.cons
 22380   fe9c6e97-528e-41ef-8cdb-841a1b3eca35    VM              fe9c6e97-528e-41ef-8cdb-841a1b3eca35.1.1/prime-cons
 ```
-3. attach to the listed prime console
-```
-:~# eve attach-app-console fe9c6e97-528e-41ef-8cdb-841a1b3eca35.1.1/prime-cons
+#### attach to the console
+The command `eve attach-app-console` allows to enter the Virtual Machine which Hosts the container
+```console
+# eve attach-app-console fe9c6e97-528e-41ef-8cdb-841a1b3eca35.1.1/prime-cons
 [06:29:32.867] tio v1.37
 [06:29:32.867] Press ctrl-t q to quit
 [06:29:32.867] Connected
 
 ~ #
 ```
-4. now you are in the VM which hosts the container. Here we can output what we provide in regards to environment to container
-```
-~ # cat /mnt/environment
+#### Once the VM is entered
+
+Once the VM is entered it is possible to see the infrastructure provided to the container.
+
+The environment variables for the entrypoint should be visible in file `/mnt/environment`
+```console
+# cat /mnt/environment
 export WORKDIR="/"
 export PATH="/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin"
 export ENV2="my_zededa_value_2"
 export ENV3="my_zededa_value_3"
 export ENV1="my_zededa_value_1"
 ```
-5. We can check the rootfs directly
-```
-~ # ls /mnt/rootfs/zededa*
+The content of the file shows that ENV1, ENV2 and ENV3 are present with the values we have passed via the cloud configuration in ZEDEDA Cloud
+
+#### Inspecting the Container Filesystem
+
+the rootfs of the container can directly be accessed at `/mnt/rootfs`
+```console
+# ls /mnt/rootfs/zededa*
 /mnt/rootfs/zededa-environment-variables.txt
 /mnt/rootfs/zededa_injected_file.txt
 ```
-6. we can enter the container fully(similar to "docker exec it") and check for the 2 files
-```
-~ # eve-enter-container
+#### Entering container application
+The container can be entered(similar to "docker exec it")
+
+```console
+# eve-enter-container
 groups: cannot find name for group ID 11
 To run a command as administrator (user "root"), use "sudo <command>".
 See "man sudo_root" for details.
 
 root@fe9c6e97-528e-41ef-8cdb-841a1b3eca35:/#
 ```
-```
+again show the files
+```console
 root@fe9c6e97-528e-41ef-8cdb-841a1b3eca35:/# ls -1 zededa*
 zededa-environment-variables.txt
 zededa_injected_file.txt
