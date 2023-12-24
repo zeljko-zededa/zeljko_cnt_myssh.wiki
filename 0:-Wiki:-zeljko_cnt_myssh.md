@@ -53,9 +53,9 @@ write_files:
     content:  dGhpcyBpcyBhIGxvbmdlciBmaWxlIGJhc2U2NCBlbmNvZGVkIHdpdGggc29tZSBsaW5lZmVlZHMgYW5kIHNvIG9uCgoKCmFib3ZlIHRocmVlIGxpbmVmZWVkcwoK
 ``` 
 
-## above cloud configuration should:
-- make the Variables ENV1,ENV2 and ENV3 available at entrypoint.
-- write file /zededa_injected_file.txt
+## the above cloud configuration should...:
+- ...make the Variables ENV1,ENV2 and ENV3 available at entrypoint.
+- ...write file /zededa_injected_file.txt
 
 ## ENTRYPOINT
 The Dockerfile defines the following for the ENTRYPOINT
