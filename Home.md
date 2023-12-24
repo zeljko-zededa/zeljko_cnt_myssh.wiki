@@ -31,7 +31,15 @@ Marketplace app in which...:
 - ... edge-app-image from datastore is used as HDD
 - ... cloud configuration is set
 
-## Example for Zededa cloud configuration
+## Usage
+### Usage ZEDEDA Cloud
+Intended to be used from within ZEDEDA Cloud.
+- Create a Marketplace Application(Edge-App)
+- Provide a cloud configuration to Edge-App
+- Deploy an Edge-App-Instance to an Edge-Node
+- Connect to Container and verify that deployment correct
+
+### Example for Zededa cloud configuration
 ```console
 #cloud-config
 runcmd:
@@ -45,3 +53,20 @@ write_files:
     content:  dGhpcyBpcyBhIGxvbmdlciBmaWxlIGJhc2U2NCBlbmNvZGVkIHdpdGggc29tZSBsaW5lZmVlZHMgYW5kIHNvIG9uCgoKCmFib3ZlIHRocmVlIGxpbmVmZWVkcwoK
 ``` 
 
+### above cloud configuration should:
+- make the Variables ENV1,ENV2 and ENV3 available at entrypoint.
+- write file /zededa_injected_file.txt
+
+### entrypoint
+The `entrypoint.sh` will take the variables and write it into a file.
+```console
+3 my_outfile=zededa-environment-variables.txt
+4 echo "${1}" >> $my_outfile
+5 echo "${2}" >> $my_outfile
+6 echo "${3}" >> $my_outfile
+```
+## sshd
+The `entrypoint.sh` will start `sshd` as Dameon and wait for connections.
+```console
+7 /usr/sbin/sshd -D
+```
