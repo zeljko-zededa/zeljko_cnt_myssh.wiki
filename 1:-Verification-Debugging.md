@@ -4,32 +4,25 @@
 - That the file is written that was specified in the cloud configuration in ZEDEDA Cloud
 
 ## We further expect:
-- That the Variables that reached the entrypoint were written into a separate File as this is defined in the `entrypoint.sh`
+- That the Variables that reached the entrypoint were printed to stdout as this is defined in the `entrypoint.sh`
 
 # Conclusion
-Two Files must be present:
-- File: `zededa_injected_file.txt` (written to path `/` specified in cloud configuration)
-- File: `zededa-environment-variables.txt` (written to path `/` specified in `entrypoint.sh`)
+- Somewhere a file "zededa_injected_file.txt" must have been written.
+- Something must have recorded the printf commands when the entrypoint.sh was called and printed our Variables
 
 Both Files must have the correct content
 ## zededa_injected_file.txt
 ```console
 # cat /zededa_injected_file.txt
-this is a longer file base64 encoded with some linefeeds and so on
+line 1 example: Zededa cloud configuration
+line 2 text text test
+line 3
+line 4 this is a file base64-encoded with some linefeeds 
 
 
-
-above three linefeeds
-
+line 7 above 2empty lines
+line 8 END of File
 ```
-## zededa-environment-variables.txt
-```console
-# cat /zededa-environment-variables.tx
-my_zededa_value_1
-my_zededa_value_2
-my_zededa_value_3
-```
-
 ***
 
 
@@ -66,9 +59,21 @@ $
 ```
 ## Verify existence of the expected files
 ```console
-$ ls -1 /zededa*
-/zededa-environment-variables.txt
+$ find / -name zededa_injected_file.txt
 /zededa_injected_file.txt
+
+$ ls -1 /zededa*
+/zededa_injected_file.txt
+
+$ cat /zededa_injected_file.txt
+line 1 example: Zededa cloud configuration
+line 2 text text test
+line 3
+line 4 this is a file base64-encoded with some linefeeds 
+
+
+line 7 above 2empty lines
+line 8 END of File
 ```
 Printing the files(`via` cat or `less` etc.) should show the expected content.
 If either one of the files is missing or shows an unexpected content than something did not work as expected and situation can or should be investigated in more depth(see below instructions)
