@@ -67,6 +67,7 @@ applicable law.
 $
 ```
 ## Verify existence of the expected files
+### find zededa_injected_file.txt
 ```console
 $ find / -name zededa_injected_file.txt
 /zededa_injected_file.txt
@@ -84,7 +85,7 @@ line 4 this is a file base64-encoded with some linefeeds
 line 7 above 2empty lines
 line 8 END of File
 ```
-
+### find zededa_environment_variables.txt
 ```console
 $ find / -name zededa_environment_variables.txt
 /zededa_environment_variables.txt
